@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+/*
+ * CampusMart design tokens — an Apple-style (apple.com) visual language.
+ *
+ * Principles taken from Apple's web design:
+ *  1. Quiet, neutral surfaces: white and #f5f5f7 sections, with black for "feature" sections.
+ *  2. ONE accent colour (Apple blue #0b7a53) reserved for actions and links.
+ *  3. Large, tightly tracked, semibold headlines over generous white space.
+ *  4. Soft geometry: 18px tiles, 28px feature cards, pill-shaped buttons.
+ *  5. Flat surfaces; elevation only on hover. Hairlines instead of heavy borders.
+ *  6. Calm, short motion with Apple's ease curve; respects prefers-reduced-motion.
+ */
+
+@theme {
+  /* ---- Colour ------------------------------------------------------------ */
+  --color-canvas: #faf9f7;
+  --color-canvas-alt: #f1efeb; /* alternating section / tile background */
+  --color-ink: #1d1d1f; /* primary text (Apple uses #1d1d1f, never pure black) */
+  --color-ink-muted: #6e6e73; /* secondary text — 5.1:1 on white (AA) */
+  --color-hairline: #d2d2d7; /* decorative dividers */
+  --color-hairline-soft: #e8e8ed; /* very light dividers, skeletons, neutral fills */
+  --color-edge: #86868b; /* form-field borders — 3.5:1 on white (WCAG non-text 3:1) */
+
+  --color-accent: #0b7a53; /* primary action fill — white text on it is 4.7:1 */
+  --color-accent-hover: #09694a;
+  --color-accent-press: #085a3f;
+  --color-link: #0a6b49; /* text links on light surfaces — 5.6:1 */
+  --color-link-night: #2997ff; /* text links on black surfaces */
+
+  --color-night: #000000; /* feature sections */
+  --color-night-raised: #1d1d1f; /* cards on black */
+  --color-night-ink: #f5f5f7;
+  --color-night-muted: #a1a1a6;
+
+  --color-success: #1e7a36;
+  --color-success-bg: #e5f4e9;
+  --color-warning: #8a4b00;
+  --color-warning-bg: #fff1dd;
+  --color-danger: #d70015;
+  --color-danger-bg: #fde9eb;
+  --color-info-bg: #e8f1fc;
+
+  /* ---- Radius ------------------------------------------------------------ */
+  --radius-field: 12px; /* inputs, selects */
+  --radius-tile: 18px; /* product tiles, standard cards */
+  --radius-card: 28px; /* large feature cards, hero media */
+  --radius-pill: 980px; /* buttons and badges (Apple's own value) */
+
+  /* ---- Elevation --------------------------------------------------------- */
+  --shadow-tile: 0 0 0 1px rgb(0 0 0 / 0.04), 0 2px 12px rgb(0 0 0 / 0.06);
+  --shadow-lift: 0 8px 30px rgb(0 0 0 / 0.12);
+
+  /* ---- Motion ------------------------------------------------------------ */
+  --ease-apple: cubic-bezier(0.28, 0.11, 0.32, 1);
+
+  /*
+   * ---- Type scale -------------------------------------------------------
+   * Sizes follow apple.com (hero 56, headline 40, tile title 28, subtitle 21, body 17, caption 12).
+   * Letter-spacing is tuned for Inter (the web font we ship as a look-alike for SF Pro).
+   */
+  --text-display: clamp(2.75rem, 1.5rem + 5vw, 5rem); /* up to 80px — single big statement */
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.03em;
+  --text-display--font-weight: 600;
+
+  --text-hero: clamp(2.25rem, 1.25rem + 3.5vw, 3.5rem); /* up to 56px — page hero */
+  --text-hero--line-height: 1.07;
+  --text-hero--letter-spacing: -0.026em;
+  --text-hero--font-weight: 600;
+
+  --text-headline: clamp(1.75rem, 1.1rem + 2.2vw, 2.5rem); /* up to 40px — section title */
+  --text-headline--line-height: 1.1;
+  --text-headline--letter-spacing: -0.022em;
+  --text-headline--font-weight: 600;
+
+  --text-title: 1.75rem; /* 28px — tile / card title */
+  --text-title--line-height: 1.14;
+  --text-title--letter-spacing: -0.02em;
+  --text-title--font-weight: 600;
+
+  --text-subtitle: 1.3125rem; /* 21px — sub-heading / lead copy */
+  --text-subtitle--line-height: 1.24;
+  --text-subtitle--letter-spacing: -0.014em;
+  --text-subtitle--font-weight: 600;
+
+  --text-lead: 1.3125rem; /* 21px regular — intro paragraph under a headline */
+  --text-lead--line-height: 1.38;
+  --text-lead--letter-spacing: -0.014em;
+  --text-lead--font-weight: 400;
+
+  --text-body: 1.0625rem; /* 17px — Apple's body size */
+  --text-body--line-height: 1.47;
+  --text-body--letter-spacing: -0.014em;
+  --text-body--font-weight: 400;
+
+  --text-callout: 0.875rem; /* 14px — secondary copy, small buttons, table text */
+  --text-callout--line-height: 1.43;
+  --text-callout--letter-spacing: -0.008em;
+  --text-callout--font-weight: 400;
+
+  --text-caption: 0.75rem; /* 12px — footnotes, legal, badges */
+  --text-caption--line-height: 1.33;
+  --text-caption--letter-spacing: -0.004em;
+  --text-caption--font-weight: 400;
+}
+
+/*
+ * The font variable `--font-inter` is created at runtime by next/font (see layout.tsx),
+ * so this token must be `inline` to resolve it where it is used.
+ */
+@theme inline {
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    letter-spacing: var(--text-body--letter-spacing);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Balanced headlines (no single orphan word) and tidy paragraph endings — a detail Apple sweats. */
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: rgb(11 122 83 / 0.22);
+  }
+
+  /* One consistent, always-visible focus ring (WCAG 2.4.7). */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  /* On black sections the blue ring is too dark, so use the lighter link blue. */
+  .tone-night :focus-visible {
+    outline-color: var(--color-link-night);
+  }
+
+  /* Respect users who ask for less motion. */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@keyframes page-enter { from { opacity: 0; translate: 0 8px; } }
+.page-enter { animation: page-enter 0.25s ease-out; }

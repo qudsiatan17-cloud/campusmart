@@ -268,7 +268,10 @@ const productCategoryIds = [
   "cat-academic",
 ];
 
-const demoPassword = "Passw0rd!";
+const demoPassword = process.env.SEED_DEMO_PASSWORD;
+if (!demoPassword || demoPassword.length < 12) {
+  throw new Error("Set SEED_DEMO_PASSWORD (12+ characters) before seeding.");
+}
 
 // Fixed bcrypt salt keeps the demo hash consistent between seed runs.
 const passwordHash = await bcrypt.hash(
@@ -589,7 +592,7 @@ async function seed() {
     console.log("Buyer:  buyer@campusmart.test");
     console.log("Vendor: vendor@campusmart.test");
     console.log("Admin:  admin@campusmart.test");
-    console.log("Password: Passw0rd!");
+    console.log("Password: (value of SEED_DEMO_PASSWORD)");
     console.log("----------------------------------");
     console.log("Database seed completed successfully.");
   } finally {

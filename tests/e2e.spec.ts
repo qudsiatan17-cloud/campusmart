@@ -15,7 +15,7 @@ test("register, browse, reserve, view order; other buyer gets 404", async ({
   await page.goto("/register");
   await page.getByLabel("Full name").fill("E2E Buyer");
   await page.getByLabel("Email").fill(email);
-  await page.getByLabel("Password").fill("Passw0rd!");
+  await page.getByLabel("Password").fill("Test-Only-Pass-123!");
   await page.getByRole("button", { name: "Create account" }).click();
   await expect(page).toHaveURL(/\/account/);
 
@@ -35,7 +35,7 @@ test("register, browse, reserve, view order; other buyer gets 404", async ({
   await other.goto("/register");
   await other.getByLabel("Full name").fill("Other Buyer");
   await other.getByLabel("Email").fill("e2e-other-" + stamp + "@campusmart.test");
-  await other.getByLabel("Password").fill("Passw0rd!");
+  await other.getByLabel("Password").fill("Test-Only-Pass-123!");
   await other.getByRole("button", { name: "Create account" }).click();
   await expect(other).toHaveURL(/\/account/);
   const response = await other.goto(orderUrl);
@@ -53,7 +53,7 @@ test("visitor pressing Reserve returns to the product after login", async ({
   await page.getByRole("button", { name: "Reserve now" }).click();
   await expect(page).toHaveURL(/\/login\?next=/);
   await page.getByLabel("Email").fill("buyer@campusmart.test");
-  await page.getByLabel("Password").fill("Passw0rd!");
+  await page.getByLabel("Password").fill("Test-Only-Pass-123!");
   await page.getByRole("button", { name: "Log in" }).click();
   await expect(page).toHaveURL(productUrl);
 });
