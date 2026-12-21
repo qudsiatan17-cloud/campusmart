@@ -1,4 +1,4 @@
-# CampusMart — Multi-Vendor Campus Marketplace
+# CampusMart ΓÇö Multi-Vendor Campus Marketplace
 
 CSC337 Advanced Web Technologies lab terminal project by
 **Hasan Farooq Baloch (SP24-BAI-022)**, COMSATS University Islamabad.
@@ -42,15 +42,15 @@ For development use `npm run dev` instead of build/start.
 Seeded listings use 37 real photographs (books, clothing, electronics,
 accessories and services) stored locally in `public/products`, matched to
 each product title by `src/lib/product-images.ts` and served through
-`next/image`, so the demo works offline. Sources are Pexels photographs
+`next/image`, so the catalogue works offline. Sources are Pexels photographs
 (free to use, attribution not required; provenance in
 `public/products/ATTRIBUTION.md`). Re-download them with `npm run photos`;
 point an existing database at them without reseeding with
 `npm run db:images`.
 
-### Demo accounts (seed data only)
+### Seeded accounts
 
-The seed creates buyer, vendor and admin demo accounts. Their password is
+The seed creates buyer, vendor and admin accounts. Their password is
 not stored in this repository: set a strong `SEED_DEMO_PASSWORD` in your
 environment before running `npm run db:seed` and keep it private.
 
@@ -78,10 +78,10 @@ Only `NEXT_PUBLIC_*` values reach the browser bundle.
 | `npm run lint`           | ESLint                                                   |
 | `npm run typecheck`      | Route type generation + `tsc --noEmit`                   |
 | `npm test`               | 11 unit tests (node:test): redirects, sessions, money, cursor, validation, uploads |
-| `npm run test:e2e`       | Playwright flow: register → browse → reserve → order → other buyer 404 (server must be running; `npx playwright install chromium` once) |
+| `npm run test:e2e`       | Playwright flow: register ΓåÆ browse ΓåÆ reserve ΓåÆ order ΓåÆ other buyer 404 (server must be running; `npx playwright install chromium` once) |
 | `npm run db:generate`    | Generate a Drizzle migration from the schema             |
 | `npm run db:migrate`     | Apply migrations                                         |
-| `npm run db:seed`        | Reset and seed demo/performance data                     |
+| `npm run db:seed`        | Reset and seed catalogue/performance data                     |
 | `npm run photos`         | Download the 37 real product photographs from Pexels     |
 | `npm run db:images`      | Point existing product images at the real photographs    |
 | `npm run test:concurrency` | Concurrent last-unit reservation test                  |
