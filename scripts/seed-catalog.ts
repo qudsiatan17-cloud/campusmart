@@ -18,6 +18,7 @@ export type CatalogEntry = {
 
 const book = ["Like New", "Lightly Used", "With Solved Notes", "Latest Edition", "Hardcover", "Paperback"];
 const merch = ["Black", "Navy", "Charcoal", "Olive", "Maroon", "Grey"];
+const gear = ["Standard", "Premium", "Pro", "Compact", "Travel Edition", "Gift Packed"];
 const service = ["Standard Package", "Express Delivery", "With Revisions", "Student Rate", "Premium Package", "Same-Week Slot"];
 
 const e = (
@@ -82,19 +83,19 @@ export const CATALOG: CatalogEntry[] = [
   // ---- Accessories ----
   e("Campus Backpack", "cat-accessories", 2400, 4500, "Padded 15.6-inch laptop sleeve, water-repellent shell, three compartments.", merch),
   e("Student Notebook A5", "cat-accessories", 250, 600, "200 ruled pages, lay-flat spiral binding, pocket for handouts.", merch),
-  e("Desk Organizer", "cat-accessories", 800, 1600, "Bamboo tray with phone slot, pen holders and cable channel.", merch),
+  e("Desk Organizer", "cat-accessories", 800, 1600, "Bamboo tray with phone slot, pen holders and cable channel.", gear),
   e("Premium Steel Water Bottle 1L", "cat-accessories", 1100, 2100, "Double-wall insulated steel bottle, keeps drinks cold for 18 hours.", merch),
-  e("Laptop Stand", "cat-accessories", 1600, 3200, "Aluminium stand with six height levels and fold-flat design.", merch),
-  e("Phone Holder for Desk", "cat-accessories", 500, 1200, "Weighted aluminium phone stand with adjustable viewing angle.", merch),
-  e("Scientific Calculator fx-991", "cat-accessories", 2800, 4200, "552 functions, natural textbook display, solar plus battery.", merch),
+  e("Laptop Stand", "cat-accessories", 1600, 3200, "Aluminium stand with six height levels and fold-flat design.", gear),
+  e("Phone Holder for Desk", "cat-accessories", 500, 1200, "Weighted aluminium phone stand with adjustable viewing angle.", gear),
+  e("Scientific Calculator fx-991", "cat-accessories", 2800, 4200, "552 functions, natural textbook display, solar plus battery.", gear),
   e("Geometry Box Set", "cat-accessories", 350, 750, "Complete drafting set with compass, protractor and set squares.", merch),
-  e("USB Flash Drive 64GB", "cat-accessories", 900, 1500, "USB 3.2 metal flash drive with keyring loop.", merch),
-  e("Wired Earphones with Mic", "cat-accessories", 700, 1400, "In-ear earphones with inline microphone for online classes.", merch),
+  e("USB Flash Drive 64GB", "cat-accessories", 900, 1500, "USB 3.2 metal flash drive with keyring loop.", gear),
+  e("Wired Earphones with Mic", "cat-accessories", 700, 1400, "In-ear earphones with inline microphone for online classes.", gear),
   // ---- Electronics ----
-  e("Wireless Mouse", "cat-electronics", 1400, 2800, "2.4 GHz silent-click mouse with 18-month battery life.", merch),
-  e("Mechanical Keyboard", "cat-electronics", 4500, 9000, "Hot-swappable switches, aluminium frame, per-key backlight.", merch),
-  e("USB-C Hub 7-in-1", "cat-electronics", 2600, 4800, "HDMI, two USB-A, SD reader and 100W pass-through charging.", merch),
-  e("Wireless Earbuds", "cat-electronics", 2800, 5500, "Bluetooth 5.3 earbuds with charging case and clear call microphones.", merch),
+  e("Wireless Mouse", "cat-electronics", 1400, 2800, "2.4 GHz silent-click mouse with 18-month battery life.", gear),
+  e("Mechanical Keyboard", "cat-electronics", 4500, 9000, "Hot-swappable switches, aluminium frame, per-key backlight.", gear),
+  e("USB-C Hub 7-in-1", "cat-electronics", 2600, 4800, "HDMI, two USB-A, SD reader and 100W pass-through charging.", gear),
+  e("Wireless Earbuds", "cat-electronics", 2800, 5500, "Bluetooth 5.3 earbuds with charging case and clear call microphones.", gear),
   e("Bluetooth Speaker", "cat-electronics", 2200, 4200, "Portable speaker with deep bass and 12-hour playback.", merch),
   e("Power Bank 20000mAh", "cat-electronics", 2600, 4500, "Fast-charging power bank with dual output and digital display.", merch),
   e("Webcam 1080p", "cat-electronics", 3200, 5800, "Full HD webcam with privacy shutter for online presentations.", merch),
