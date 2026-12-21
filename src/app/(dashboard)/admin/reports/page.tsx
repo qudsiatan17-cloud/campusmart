@@ -109,7 +109,7 @@ export default async function Page({
             {p.status === "published" && (
               <form action={removeListingAction}>
                 <input type="hidden" name="productId" value={p.id} />
-                <button className="rounded-pill bg-accent px-4 py-2 text-callout text-white">
+                <button className="inline-flex h-11 items-center rounded-pill bg-accent px-5 text-callout font-medium text-white transition-colors hover:bg-accent-hover active:bg-accent-press">
                   Remove listing
                 </button>
               </form>

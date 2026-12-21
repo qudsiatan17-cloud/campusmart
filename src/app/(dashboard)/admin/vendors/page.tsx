@@ -78,7 +78,7 @@ export default async function Page({
                 <form action={setVendorStatusAction}>
                   <input type="hidden" name="vendorId" value={v.id} />
                   <input type="hidden" name="status" value="approved" />
-                  <button className="rounded-pill bg-accent px-4 py-2 text-callout text-white">
+                  <button className="inline-flex h-11 items-center rounded-pill bg-accent px-5 text-callout font-medium text-white transition-colors hover:bg-accent-hover active:bg-accent-press">
                     Approve
                   </button>
                 </form>

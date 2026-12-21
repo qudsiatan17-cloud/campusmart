@@ -21,15 +21,15 @@ export const metadata: Metadata = {
 };
 
 const swatches = [
-  { name: "canvas", hex: "#ffffff", use: "Page background" },
-  { name: "canvas-alt", hex: "#f5f5f7", use: "Alternating section, tiles" },
+  { name: "canvas", hex: "#faf9f7", use: "Page background" },
+  { name: "canvas-alt", hex: "#f1efeb", use: "Alternating section, tiles" },
   { name: "ink", hex: "#1d1d1f", use: "Primary text" },
-  { name: "ink-muted", hex: "#6e6e73", use: "Secondary text" },
+  { name: "ink-muted", hex: "#5f5f66", use: "Secondary text" },
   { name: "hairline", hex: "#d2d2d7", use: "Dividers" },
   { name: "hairline-soft", hex: "#e8e8ed", use: "Skeletons, soft fills" },
   { name: "edge", hex: "#86868b", use: "Form-field borders" },
-  { name: "accent", hex: "#0071e3", use: "Primary actions" },
-  { name: "link", hex: "#0066cc", use: "Text links" },
+  { name: "accent", hex: "#0b7a53", use: "Primary actions" },
+  { name: "link", hex: "#0a6b49", use: "Text links" },
   { name: "night", hex: "#000000", use: "Feature sections" },
   { name: "night-raised", hex: "#1d1d1f", use: "Cards on black" },
   { name: "success", hex: "#1e7a36", use: "Positive status" },
@@ -39,18 +39,18 @@ const swatches = [
 
 const contrastPairs = [
   { label: "Body text on white", fg: "#1d1d1f", bg: "#ffffff", min: 4.5 },
-  { label: "Muted text on white", fg: "#6e6e73", bg: "#ffffff", min: 4.5 },
-  { label: "Muted text on grey section", fg: "#6e6e73", bg: "#f5f5f7", min: 4.5 },
-  { label: "White text on accent button", fg: "#ffffff", bg: "#0071e3", min: 4.5 },
-  { label: "Link on white", fg: "#0066cc", bg: "#ffffff", min: 4.5 },
-  { label: "Link on grey section", fg: "#0066cc", bg: "#f5f5f7", min: 4.5 },
+  { label: "Muted text on white", fg: "#5f5f66", bg: "#ffffff", min: 4.5 },
+  { label: "Muted text on grey section", fg: "#5f5f66", bg: "#f1efeb", min: 4.5 },
+  { label: "White text on accent button", fg: "#ffffff", bg: "#0b7a53", min: 4.5 },
+  { label: "Link on white", fg: "#0a6b49", bg: "#ffffff", min: 4.5 },
+  { label: "Link on grey section", fg: "#0a6b49", bg: "#f1efeb", min: 4.5 },
   { label: "Muted text on black", fg: "#a1a1a6", bg: "#000000", min: 4.5 },
   { label: "Link on black", fg: "#2997ff", bg: "#000000", min: 4.5 },
   { label: "Form-field border on white (non-text)", fg: "#86868b", bg: "#ffffff", min: 3 },
   { label: "Success badge", fg: "#1e7a36", bg: "#e5f4e9", min: 4.5 },
   { label: "Warning badge", fg: "#8a4b00", bg: "#fff1dd", min: 4.5 },
   { label: "Danger badge", fg: "#d70015", bg: "#fde9eb", min: 4.5 },
-  { label: "Blue badge", fg: "#0066cc", bg: "#e8f1fc", min: 4.5 },
+  { label: "Green badge", fg: "#0a6b49", bg: "#e8f1fc", min: 4.5 },
 ];
 
 // Class names are written out in full so Tailwind can see them at build time.
@@ -70,7 +70,7 @@ const variants: ButtonVariant[] = ["primary", "secondary", "neutral", "danger"];
 const sizes: ButtonSize[] = ["sm", "md", "lg"];
 const badgeTones: BadgeTone[] = ["neutral", "blue", "success", "warning", "danger", "dark"];
 
-const demoProducts = [
+const showcaseProducts = [
   { title: "Calculus: Early Transcendentals", vendor: "Book Society", price: "Rs 2,400", image: "/placeholders/tile-blue.webp" },
   { title: "Society Hoodie 2026", vendor: "AI Society", price: "Rs 3,200", image: "/placeholders/tile-orange.webp" },
   { title: "Resume design (1 hour)", vendor: "Design Club", price: "Rs 1,500", image: "/products/books-library.jpg" },
@@ -249,7 +249,7 @@ export default function StyleGuidePage() {
 
           <h3 className="mt-12 text-title">Product tile (interactive)</h3>
           <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {demoProducts.map((p) => (
+            {showcaseProducts.map((p) => (
               <Card as="li" key={p.title} tone="gray" interactive className="p-4">
                 <div className="relative aspect-[4/3] overflow-hidden rounded-tile">
                   <Image src={p.image} alt={`${p.title} placeholder image`} fill sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw" className="object-cover" />
@@ -270,15 +270,15 @@ export default function StyleGuidePage() {
         {/* ------------------------------------------------------------- Forms */}
         <Block id="forms" title="Form fields">
           <div className="grid max-w-3xl gap-6 md:grid-cols-2">
-            <TextField label="Email" name="demo-email" type="email" placeholder="you@students.edu.pk" hint="We only use this to sign you in." />
-            <TextField label="Password" name="demo-password" type="password" defaultValue="short" error="Password must be at least 8 characters." />
-            <SelectField label="Category" name="demo-category" defaultValue="books">
+            <TextField label="Email" name="showcase-email" type="email" placeholder="you@students.edu.pk" hint="We only use this to sign you in." />
+            <TextField label="Password" name="showcase-password" type="password" defaultValue="short" error="Password must be at least 8 characters." />
+            <SelectField label="Category" name="showcase-category" defaultValue="books">
               <option value="books">Books</option>
               <option value="merch">Merch</option>
               <option value="services">Services</option>
             </SelectField>
-            <TextField label="Disabled field" name="demo-disabled" defaultValue="Cannot be edited" disabled />
-            <TextAreaField className="md:col-span-2" label="Product description" name="demo-description" placeholder="Condition, edition, pickup place…" />
+            <TextField label="Disabled field" name="showcase-disabled" defaultValue="Cannot be edited" disabled />
+            <TextAreaField className="md:col-span-2" label="Product description" name="showcase-description" placeholder="Condition, edition, pickup place…" />
           </div>
           <p className="mt-6 text-callout text-ink-muted">
             Click a field to see the blue focus state. Errors use <code className="font-mono">role=&quot;alert&quot;</code> and <code className="font-mono">aria-invalid</code>.

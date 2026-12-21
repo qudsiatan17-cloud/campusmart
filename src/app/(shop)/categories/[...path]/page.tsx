@@ -53,7 +53,7 @@ export default async function CategoryPage({ params }: Props) {
   );
 
   return (
-    <main id="main" className="mx-auto w-full max-w-7xl flex-1 px-4 py-8">
+    <main id="main" className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 md:px-6 lg:px-8">
       <h1 className="text-headline">{category.name}</h1>
 
       <p className="mb-5 text-ink-muted">

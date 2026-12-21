@@ -1,0 +1,232 @@
+{
+  "ai": [
+    "/products/ai-x1.jpg",
+    "/products/ai-x2.jpg",
+    "/products/ai-x3.jpg",
+    "/products/ai-x4.jpg"
+  ],
+  "aiService": [
+    "/products/aiService-x1.jpg",
+    "/products/aiService-x2.jpg",
+    "/products/aiService-x3.jpg",
+    "/products/aiService-x4.jpg"
+  ],
+  "backpack": [
+    "/products/backpack-x1.jpg",
+    "/products/backpack-x2.jpg",
+    "/products/backpack-x3.jpg",
+    "/products/backpack-x4.jpg"
+  ],
+  "bottle": [
+    "/products/bottle-x1.jpg",
+    "/products/bottle-x2.jpg",
+    "/products/bottle-x3.jpg",
+    "/products/bottle-x4.jpg"
+  ],
+  "business": [
+    "/products/business-x1.jpg",
+    "/products/business-x2.jpg",
+    "/products/business-x3.jpg"
+  ],
+  "computing": [
+    "/products/computing-x1.jpg",
+    "/products/computing-x2.jpg"
+  ],
+  "cv": [
+    "/products/cv-x1.jpg",
+    "/products/cv-x2.jpg",
+    "/products/cv-x3.jpg",
+    "/products/cv-x4.jpg"
+  ],
+  "database": [
+    "/products/database-x1.jpg",
+    "/products/database-x2.jpg",
+    "/products/database-x3.jpg"
+  ],
+  "design": [
+    "/products/design-x1.jpg",
+    "/products/design-x2.jpg",
+    "/products/design-x3.jpg"
+  ],
+  "development": [
+    "/products/development-x1.jpg",
+    "/products/development-x2.jpg",
+    "/products/development-x3.jpg"
+  ],
+  "digitalLogic": [
+    "/products/digitalLogic-x1.jpg",
+    "/products/digitalLogic-x2.jpg",
+    "/products/digitalLogic-x3.jpg",
+    "/products/digitalLogic-x4.jpg"
+  ],
+  "documents": [
+    "/products/documents-x1.jpg",
+    "/products/documents-x2.jpg",
+    "/products/documents-x3.jpg"
+  ],
+  "dsa": [
+    "/products/dsa-x1.jpg",
+    "/products/dsa-x2.jpg",
+    "/products/dsa-x3.jpg",
+    "/products/dsa-x4.jpg"
+  ],
+  "earbuds": [
+    "/products/earbuds-x1.jpg",
+    "/products/earbuds-x2.jpg",
+    "/products/earbuds-x3.jpg",
+    "/products/earbuds-x4.jpg"
+  ],
+  "electronics": [
+    "/products/electronics-x1.jpg",
+    "/products/electronics-x2.jpg",
+    "/products/electronics-x3.jpg",
+    "/products/electronics-x4.jpg"
+  ],
+  "hoodie": [
+    "/products/hoodie-x1.jpg",
+    "/products/hoodie-x2.jpg",
+    "/products/hoodie-x3.jpg",
+    "/products/hoodie-x4.jpg"
+  ],
+  "keyboard": [
+    "/products/keyboard-x1.jpg",
+    "/products/keyboard-x2.jpg",
+    "/products/keyboard-x3.jpg",
+    "/products/keyboard-x4.jpg"
+  ],
+  "laptopStand": [
+    "/products/laptopStand-x1.jpg",
+    "/products/laptopStand-x2.jpg",
+    "/products/laptopStand-x3.jpg",
+    "/products/laptopStand-x4.jpg"
+  ],
+  "logo": [
+    "/products/logo-x1.jpg",
+    "/products/logo-x2.jpg",
+    "/products/logo-x3.jpg",
+    "/products/logo-x4.jpg"
+  ],
+  "math": [
+    "/products/math-x1.jpg",
+    "/products/math-x2.jpg",
+    "/products/math-x3.jpg",
+    "/products/math-x4.jpg"
+  ],
+  "mechanics": [
+    "/products/mechanics-x1.jpg",
+    "/products/mechanics-x2.jpg",
+    "/products/mechanics-x3.jpg",
+    "/products/mechanics-x4.jpg"
+  ],
+  "mouse": [
+    "/products/mouse-x1.jpg",
+    "/products/mouse-x2.jpg",
+    "/products/mouse-x3.jpg",
+    "/products/mouse-x4.jpg"
+  ],
+  "networks": [
+    "/products/networks-x1.jpg",
+    "/products/networks-x2.jpg",
+    "/products/networks-x3.jpg",
+    "/products/networks-x4.jpg"
+  ],
+  "notebook": [
+    "/products/notebook-x1.jpg",
+    "/products/notebook-x2.jpg",
+    "/products/notebook-x3.jpg",
+    "/products/notebook-x4.jpg"
+  ],
+  "oop": [
+    "/products/oop-x1.jpg",
+    "/products/oop-x2.jpg",
+    "/products/oop-x3.jpg",
+    "/products/oop-x4.jpg"
+  ],
+  "organizer": [
+    "/products/organizer-x1.jpg",
+    "/products/organizer-x2.jpg",
+    "/products/organizer-x3.jpg",
+    "/products/organizer-x4.jpg"
+  ],
+  "os": [
+    "/products/os-x1.jpg",
+    "/products/os-x2.jpg",
+    "/products/os-x3.jpg",
+    "/products/os-x4.jpg"
+  ],
+  "phone": [
+    "/products/phone-x1.jpg",
+    "/products/phone-x2.jpg",
+    "/products/phone-x3.jpg",
+    "/products/phone-x4.jpg"
+  ],
+  "photography": [
+    "/products/photography-x1.jpg",
+    "/products/photography-x2.jpg",
+    "/products/photography-x3.jpg",
+    "/products/photography-x4.jpg"
+  ],
+  "physics": [
+    "/products/physics-x1.jpg",
+    "/products/physics-x2.jpg",
+    "/products/physics-x3.jpg",
+    "/products/physics-x4.jpg"
+  ],
+  "portfolio": [
+    "/products/portfolio-x1.jpg",
+    "/products/portfolio-x2.jpg",
+    "/products/portfolio-x3.jpg",
+    "/products/portfolio-x4.jpg"
+  ],
+  "presentation": [
+    "/products/presentation-x1.jpg",
+    "/products/presentation-x2.jpg",
+    "/products/presentation-x3.jpg",
+    "/products/presentation-x4.jpg"
+  ],
+  "study": [
+    "/products/study-x1.jpg",
+    "/products/study-x2.jpg"
+  ],
+  "swe": [
+    "/products/swe-x1.jpg",
+    "/products/swe-x2.jpg",
+    "/products/swe-x3.jpg",
+    "/products/swe-x4.jpg"
+  ],
+  "tshirt": [
+    "/products/tshirt-x1.jpg",
+    "/products/tshirt-x2.jpg",
+    "/products/tshirt-x3.jpg",
+    "/products/tshirt-x4.jpg"
+  ],
+  "tutoring": [
+    "/products/tutoring-x1.jpg",
+    "/products/tutoring-x2.jpg",
+    "/products/tutoring-x3.jpg"
+  ],
+  "usbHub": [
+    "/products/usbHub-x1.jpg",
+    "/products/usbHub-x2.jpg",
+    "/products/usbHub-x3.jpg",
+    "/products/usbHub-x4.jpg"
+  ],
+  "video": [
+    "/products/video-x1.jpg",
+    "/products/video-x2.jpg",
+    "/products/video-x3.jpg",
+    "/products/video-x4.jpg"
+  ],
+  "vision": [
+    "/products/vision-x1.jpg",
+    "/products/vision-x2.jpg",
+    "/products/vision-x3.jpg",
+    "/products/vision-x4.jpg"
+  ],
+  "webBook": [
+    "/products/webBook-x1.jpg",
+    "/products/webBook-x2.jpg",
+    "/products/webBook-x3.jpg",
+    "/products/webBook-x4.jpg"
+  ]
+}

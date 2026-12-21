@@ -39,10 +39,10 @@ For development use `npm run dev` instead of build/start.
 
 ### Real product photographs
 
-Seeded listings use 37 real photographs (books, clothing, electronics,
+Seeded listings use 187 real photographs (books, clothing, electronics,
 accessories and services) stored locally in `public/products`, matched to
 each product title by `src/lib/product-images.ts` and served through
-`next/image`, so the catalogue works offline. Sources are Pexels photographs
+`next/image`, so the catalogue works offline. Sources are Pexels and Wikimedia Commons photographs
 (free to use, attribution not required; provenance in
 `public/products/ATTRIBUTION.md`). Re-download them with `npm run photos`;
 point an existing database at them without reseeding with
@@ -82,7 +82,7 @@ Only `NEXT_PUBLIC_*` values reach the browser bundle.
 | `npm run db:generate`    | Generate a Drizzle migration from the schema             |
 | `npm run db:migrate`     | Apply migrations                                         |
 | `npm run db:seed`        | Reset and seed catalogue/performance data                     |
-| `npm run photos`         | Download the 37 real product photographs from Pexels     |
+| `npm run photos`         | Download the real product photographs from Pexels     |
 | `npm run db:images`      | Point existing product images at the real photographs    |
 | `npm run test:concurrency` | Concurrent last-unit reservation test                  |
 | `npm run perf:evidence`  | N+1 query counts and keyset vs OFFSET timing             |

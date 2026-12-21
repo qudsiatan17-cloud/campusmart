@@ -68,7 +68,7 @@ export default async function Page({
             className="mt-1 w-full rounded-field border border-edge px-3 py-2"
           />
         </label>
-        <button className="rounded-pill bg-accent px-6 py-3 text-white">
+        <button className="inline-flex h-12 items-center rounded-pill bg-accent px-7 font-medium text-white transition-colors hover:bg-accent-hover active:bg-accent-press">
           {vendor ? "Save profile" : "Create profile"}
         </button>
       </form>

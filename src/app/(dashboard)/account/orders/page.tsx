@@ -1,3 +1,4 @@
+import { formatRupees } from "@/lib/validation";
 import Link from "next/link";
 import { desc, eq } from "drizzle-orm";
 
@@ -104,7 +105,7 @@ export default async function OrdersPage() {
               </p>
 
               <p className="mt-2 font-semibold">
-                Rs {(order.totalCents / 100).toLocaleString("en-PK")}
+                {formatRupees(order.totalCents)}
               </p>
 
               <Link

@@ -51,7 +51,7 @@ test("session token round-trips and rejects tampering", () => {
 test("money is integer minor units", () => {
   assert.equal(rupeesToCents(499.99), 49999);
   assert.equal(rupeesToCents(0), 0);
-  assert.equal(formatRupees(49999), "Rs 499.99");
+  assert.equal(formatRupees(49999), "Rs 500");
   assert.equal(formatRupees(100000), "Rs 1,000");
 });
 

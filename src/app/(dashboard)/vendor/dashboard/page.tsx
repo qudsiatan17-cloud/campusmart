@@ -22,7 +22,7 @@ export default async function Page() {
         </p>
         <Link
           href="/vendor/profile"
-          className="mt-4 inline-block rounded-pill bg-accent px-5 py-2 text-white"
+          className="mt-4 inline-flex h-11 items-center rounded-pill bg-accent px-6 font-medium text-white transition-colors hover:bg-accent-hover active:bg-accent-press"
         >
           Create vendor profile
         </Link>
@@ -100,7 +100,7 @@ export default async function Page() {
       <p className="mt-6 flex gap-3">
         <Link
           href="/vendor/products/new"
-          className="rounded-pill bg-accent px-5 py-2 text-white"
+          className="inline-flex h-11 items-center rounded-pill bg-accent px-6 font-medium text-white transition-colors hover:bg-accent-hover active:bg-accent-press"
         >
           New product
         </Link>

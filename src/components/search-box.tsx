@@ -71,6 +71,10 @@ export function SearchBox() {
           name="q"
           type="search"
           aria-label="Search listings"
+          role="combobox"
+          aria-expanded={open && suggestions.length > 0}
+          aria-controls="search-suggestions"
+          aria-autocomplete="list"
           placeholder="Search books, merch and services"
           autoComplete="off"
           defaultValue={params.get("q") ?? ""}
@@ -85,15 +89,18 @@ export function SearchBox() {
           }}
           onFocus={() => suggestions.length && setOpen(true)}
           onBlur={() => setTimeout(() => setOpen(false), 150)}
+          onKeyDown={(e) => { if (e.key === "Escape") setOpen(false); }}
         />
       </form>
       {open && suggestions.length > 0 && (
         <ul
+          id="search-suggestions"
+          role="listbox"
           aria-label="Search suggestions"
           className="absolute inset-x-0 top-full z-20 mt-2 overflow-hidden rounded-tile border border-hairline-soft bg-white shadow-lg"
         >
           {suggestions.map((s) => (
-            <li key={s.id}>
+            <li key={s.id} role="option" aria-selected="false">
               <Link
                 href={"/products/" + s.id}
                 className="block px-4 py-2 text-callout hover:bg-canvas-alt"

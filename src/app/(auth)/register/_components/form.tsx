@@ -8,7 +8,7 @@ import { registerAction, type AuthState } from "@/app/(auth)/actions";
 import { AuthFormError } from "@/components/auth/auth-form-error";
 
 const initialState: AuthState = { error: "" };
-const field = "mt-1 h-11 w-full rounded-field border border-edge px-3";
+const field = "mt-1 h-12 w-full rounded-field border border-edge px-3";
 
 export function AuthForm() {
   const [state, formAction, pending] = useActionState(
@@ -39,7 +39,7 @@ export function AuthForm() {
           />
         </label>
         {state.fieldErrors?.name?.map((error) => (
-          <p key={error} className="text-caption text-red-600">
+          <p key={error} role="alert" className="text-caption text-danger">
             {error}
           </p>
         ))}
@@ -55,7 +55,7 @@ export function AuthForm() {
           />
         </label>
         {state.fieldErrors?.email?.map((error) => (
-          <p key={error} className="text-caption text-red-600">
+          <p key={error} role="alert" className="text-caption text-danger">
             {error}
           </p>
         ))}
@@ -72,7 +72,7 @@ export function AuthForm() {
           />
         </label>
         {state.fieldErrors?.password?.map((error) => (
-          <p key={error} className="text-caption text-red-600">
+          <p key={error} role="alert" className="text-caption text-danger">
             {error}
           </p>
         ))}
@@ -113,7 +113,7 @@ export function AuthForm() {
         <button
           type="submit"
           disabled={pending}
-          className="w-full rounded-pill bg-accent py-3 text-white disabled:opacity-50"
+          className="w-full h-12 rounded-pill bg-accent font-medium text-white transition-colors hover:bg-accent-hover active:bg-accent-press disabled:opacity-50"
         >
           {pending ? "Creating account..." : "Create account"}
         </button>

@@ -15,6 +15,7 @@ import {
 } from "drizzle-orm";
 
 import { db } from "@/db";
+import { imageForProduct } from "@/lib/product-images";
 import {
   products,
   vendors,
@@ -100,10 +101,8 @@ function parseRupees(value?: string): number | undefined {
   return Math.round(amount * 100);
 }
 
-function fallbackImage(category: string): string {
-  if (category === "books") return "/products/books-library.jpg";
-  if (category === "merch") return "/products/backpack.jpg";
-  return "/products/design-studio.jpg";
+function fallbackImage(title: string, category: string, id: string): string {
+  return imageForProduct(title, category, id);
 }
 
 async function fetchProductPage(filters: ProductFilters): Promise<ProductPage> {
@@ -273,7 +272,7 @@ async function fetchProductPage(filters: ProductFilters): Promise<ProductPage> {
     category: item.category,
     categoryPath: item.categoryPath,
     stock: item.stock,
-    image: imageMap.get(item.id) ?? fallbackImage(item.category),
+    image: imageMap.get(item.id) ?? fallbackImage(item.title, item.category, item.id),
     createdAt: item.createdAt,
   }));
 
@@ -379,7 +378,7 @@ export async function getProductById(id: string) {
       return {
         ...product,
         price: product.priceCents,
-        image: images[0]?.url ?? fallbackImage(product.category),
+        image: images[0]?.url ?? fallbackImage(product.title, product.category, product.id),
       };
     },
     ["product", id],

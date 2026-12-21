@@ -29,14 +29,9 @@ export function rupeesToCents(rupees: number): number {
   return Math.round(rupees * 100);
 }
 
+/** Whole rupees everywhere shoppers see a price. */
 export function formatRupees(cents: number): string {
-  return (
-    "Rs " +
-    (cents / 100).toLocaleString("en-PK", {
-      maximumFractionDigits: 2,
-      minimumFractionDigits: 0,
-    })
-  );
+  return "Rs " + Math.round(cents / 100).toLocaleString("en-PK");
 }
 
 /* Image upload rules (M3.6): at most 5 images, 2 MB each, raster types only. */

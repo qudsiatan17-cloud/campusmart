@@ -42,7 +42,7 @@ export default async function VendorPage({ params }: Props) {
   });
 
   return (
-    <main id="main" className="mx-auto w-full max-w-7xl flex-1 px-4 py-8">
+    <main id="main" className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 md:px-6 lg:px-8">
       <h1 className="mb-3 text-headline">{vendor.name}</h1>
 
       {vendor.description && (

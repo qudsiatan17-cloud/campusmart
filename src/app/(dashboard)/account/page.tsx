@@ -70,7 +70,7 @@ export default async function Page() {
       <p className="mt-4">
         <Link
           href="/products"
-          className="rounded-pill bg-accent px-5 py-2 text-white"
+          className="inline-flex h-11 items-center rounded-pill bg-accent px-6 font-medium text-white transition-colors hover:bg-accent-hover active:bg-accent-press"
         >
           Browse listings
         </Link>

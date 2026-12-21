@@ -1,3 +1,4 @@
+import { formatRupees } from "@/lib/validation";
 import { notFound } from "next/navigation";
 import { and, eq } from "drizzle-orm";
 
@@ -79,11 +80,7 @@ export default async function OrderPage({
               </div>
 
               <p className="font-semibold">
-                Rs {(
-                  ((row.unitPriceCents ?? 0) *
-                    (row.quantity ?? 0)) /
-                  100
-                ).toLocaleString("en-PK")}
+{formatRupees((row.unitPriceCents ?? 0) * (row.quantity ?? 0))}
               </p>
             </li>
           ))}
@@ -93,7 +90,7 @@ export default async function OrderPage({
           <p className="flex justify-between font-semibold">
             Total
             <span>
-              Rs {(first.totalCents / 100).toLocaleString("en-PK")}
+              {formatRupees(first.totalCents)}
             </span>
           </p>
         </div>

@@ -139,7 +139,7 @@ export async function ProductForm({
 
       <button
         type="submit"
-        className="rounded-pill bg-accent px-6 py-3 text-white"
+        className="inline-flex h-12 items-center rounded-pill bg-accent px-7 font-medium text-white transition-colors hover:bg-accent-hover active:bg-accent-press"
       >
         {submitLabel}
       </button>

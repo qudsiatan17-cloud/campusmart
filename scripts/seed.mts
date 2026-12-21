@@ -17,6 +17,7 @@ import {
   wishlistItems,
 } from "../src/db/schema";
 import { imageForProduct } from "../src/lib/product-images";
+import { CATALOG, VENDOR_PROFILES } from "./seed-catalog";
 
 dotenv.config({ path: ".env.local" });
 
@@ -90,64 +91,6 @@ const lastNames = [
   "Abbasi", "Siddiqui", "Javed", "Iqbal", "Ali",
 ];
 
-const vendorNames = [
-  "Campus Books", "Tech Hub", "Student Essentials",
-  "Engineering Store", "Smart Gadgets", "Creative Corner",
-  "Digital Services", "Academic Supplies", "Modern Living",
-  "University Mart", "Code & Craft", "Design Studio",
-  "Study Station", "Pro Electronics", "Campus Creators",
-];
-
-const productTitles = [
-  "Engineering Mathematics",
-  "Data Structures and Algorithms",
-  "Introduction to Artificial Intelligence",
-  "Database Management Systems",
-  "Computer Networks",
-  "Operating Systems",
-  "Machine Learning Fundamentals",
-  "Digital Logic Design",
-  "Calculus and Analytical Geometry",
-  "Software Engineering",
-  "Mechanics of Materials",
-  "Engineering Physics",
-  "Object Oriented Programming",
-  "Deep Learning with Python",
-  "Computer Vision Essentials",
-  "Linear Algebra",
-  "Practical Electronics",
-  "Web Development Handbook",
-  "University Hoodie",
-  "Campus Backpack",
-  "Student Notebook",
-  "Wireless Mouse",
-  "Mechanical Keyboard",
-  "USB-C Hub",
-  "Desk Organizer",
-  "Premium Water Bottle",
-  "Custom University T-Shirt",
-  "Laptop Stand",
-  "Phone Holder",
-  "Wireless Earbuds",
-  "Logo Design Service",
-  "Video Editing Package",
-  "Web Development Service",
-  "Assignment Formatting",
-  "Portfolio Website Design",
-  "Photography Service",
-  "Presentation Design",
-  "AI Automation Service",
-  "CV Writing Service",
-  "Tutoring Session",
-];
-
-const descriptions = [
-  "A quality product designed for university students.",
-  "Reliable and affordable, ideal for everyday campus use.",
-  "Premium quality with practical features.",
-  "A student-friendly option with excellent value.",
-  "Designed to support learning and productivity.",
-];
 
 const reviewTexts = [
   "Excellent quality and exactly as described.",
@@ -190,6 +133,20 @@ const categoryRows = [
     slug: "computing",
     name: "Computing",
     path: "books/engineering/computing",
+  },
+  {
+    id: "cat-mathematics",
+    parentId: "cat-engineering",
+    slug: "mathematics",
+    name: "Mathematics",
+    path: "books/engineering/mathematics",
+  },
+  {
+    id: "cat-physics",
+    parentId: "cat-engineering",
+    slug: "physics",
+    name: "Physics",
+    path: "books/engineering/physics",
   },
   {
     id: "cat-business",
@@ -256,26 +213,15 @@ const categoryRows = [
   },
 ];
 
-const productCategoryIds = [
-  "cat-mechanics",
-  "cat-computing",
-  "cat-business",
-  "cat-clothing",
-  "cat-accessories",
-  "cat-electronics",
-  "cat-design",
-  "cat-development",
-  "cat-academic",
-];
 
-const demoPassword = process.env.SEED_DEMO_PASSWORD;
-if (!demoPassword || demoPassword.length < 12) {
+const seedPassword = process.env.SEED_DEMO_PASSWORD;
+if (!seedPassword || seedPassword.length < 12) {
   throw new Error("Set SEED_DEMO_PASSWORD (12+ characters) before seeding.");
 }
 
-// Fixed bcrypt salt keeps the demo hash consistent between seed runs.
+// Fixed bcrypt salt keeps the seed hash consistent between runs.
 const passwordHash = await bcrypt.hash(
-  demoPassword,
+  seedPassword,
   "$2b$10$abcdefghijklmnopqrstuu"
 );
 
@@ -307,7 +253,7 @@ async function seed() {
         id: "u-buyer-demo",
         email: "buyer@campusmart.test",
         passwordHash,
-        name: "Demo Buyer",
+        name: "Campus Buyer",
         role: "buyer" as const,
         createdAt: BASE_DATE,
       },
@@ -315,7 +261,7 @@ async function seed() {
         id: "u-vendor-demo",
         email: "vendor@campusmart.test",
         passwordHash,
-        name: "Demo Vendor",
+        name: "Campus Vendor",
         role: "vendor" as const,
         createdAt: BASE_DATE,
       },
@@ -323,7 +269,7 @@ async function seed() {
         id: "u-admin-demo",
         email: "admin@campusmart.test",
         passwordHash,
-        name: "Demo Admin",
+        name: "Campus Admin",
         role: "admin" as const,
         createdAt: BASE_DATE,
       }
@@ -363,15 +309,14 @@ async function seed() {
           ? "u-vendor-demo"
           : `u-${String(i + 2).padStart(4, "0")}`;
 
-      const baseName = pick(vendorNames);
+      const [vendorName, vendorDescription] = VENDOR_PROFILES[i - 1]!;
 
       vendorRows.push({
         id: `v-${String(i).padStart(4, "0")}`,
         ownerId,
-        slug: `campus-vendor-${i}`,
-        name: i === 1 ? "CampusMart Demo Store" : `${baseName} ${i}`,
-        description:
-          "A university marketplace seller offering products and services.",
+        slug: vendorName.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+        name: vendorName,
+        description: vendorDescription,
         status: (i <= 50 ? "approved" : i <= 55 ? "pending" : "suspended") as
           | "approved"
           | "pending"
@@ -385,19 +330,30 @@ async function seed() {
 
     const productRows = [];
 
+    const conditionNotes = [
+      "Pickup from campus is available the same day.",
+      "Checked before listing and ready to reserve.",
+      "Message the vendor for more photos or details.",
+      "Popular with students this semester.",
+      "Reserved items are held for 24 hours.",
+      "Bundle discounts available on multiple items.",
+    ];
+
     for (let i = 1; i <= 2500; i++) {
       const vendorNumber = ((i - 1) % 60) + 1;
-
-      const title = pick(productTitles);
+      const entry = CATALOG[(i - 1) % CATALOG.length]!;
+      const round = Math.floor((i - 1) / CATALOG.length);
+      const variant = entry.variants[round % entry.variants.length]!;
+      const priceRs = Math.round(rand(entry.minRs, entry.maxRs) / 10) * 10;
 
       productRows.push({
         id: `p-${String(i).padStart(5, "0")}`,
         vendorId: `v-${String(vendorNumber).padStart(4, "0")}`,
-        categoryId: pick(productCategoryIds),
-        title: `${title} #${i}`,
-        description: pick(descriptions),
-        priceCents: rand(500, 250000),
-        stock: rand(0, 100),
+        categoryId: entry.categoryId,
+        title: `${entry.title} — ${variant}`,
+        description: `${entry.blurb} ${conditionNotes[(i + round) % conditionNotes.length]}`,
+        priceCents: priceRs * 100,
+        stock: rand(1, 60),
         status: (i % 8 === 0 ? "draft" : "published") as
           | "draft"
           | "published",

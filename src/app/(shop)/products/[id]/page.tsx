@@ -81,7 +81,7 @@ export default async function ProductPage({ params }: Props) {
     .join(String.fromCharCode(92) + "u003c");
 
   return (
-    <main id="main" className="mx-auto w-full max-w-7xl flex-1 px-4 py-8">
+    <main id="main" className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 md:px-6 lg:px-8 md:px-6 lg:px-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd }}
@@ -104,7 +104,7 @@ export default async function ProductPage({ params }: Props) {
 
         <div>
           <h1 className="text-headline">{cleanTitle(product.title)}</h1>
-          <p className="mt-3 text-title">{rupees(product.price)}</p>
+          <p className="mt-3 text-title tabular-nums">{rupees(product.price)}</p>
           <p className="mt-2 text-ink-muted">
             Sold by{" "}
             <Link href={"/vendors/" + product.vendorSlug} className="underline">
@@ -119,7 +119,11 @@ export default async function ProductPage({ params }: Props) {
             <div className="flex justify-between py-3"><dt className="text-ink-muted">Seller</dt><dd><Link href={"/vendors/" + product.vendorSlug} className="underline">{product.vendor}</Link></dd></div>
             <div className="flex justify-between py-3"><dt className="text-ink-muted">Listing code</dt><dd>{product.id}</dd></div>
           </dl>
-          <p className="mt-3 text-caption text-ink-muted"><Link href="/help/orders/reserving" className="underline">How reserving works</Link></p>
+          <ul className="mt-4 grid gap-2 text-callout text-ink-muted sm:grid-cols-3">
+            <li className="rounded-tile bg-success-bg px-4 py-3 text-success">Live stock, updated instantly</li>
+            <li className="rounded-tile bg-canvas-alt px-4 py-3">Campus pickup, pay the vendor directly</li>
+            <li className="rounded-tile bg-canvas-alt px-4 py-3"><Link href="/help/orders/reserving" className="underline">How reserving works</Link></li>
+          </ul>
 
           {product.stock > 0 ? (
             <form
@@ -130,7 +134,7 @@ export default async function ProductPage({ params }: Props) {
               <QuantityPicker max={product.stock} />
               <button
                 type="submit"
-                className="rounded-pill bg-accent px-8 py-3 text-white"
+                className="inline-flex h-12 items-center rounded-pill bg-accent px-8 font-medium text-white transition-colors hover:bg-accent-hover active:bg-accent-press"
               >
                 Reserve now
               </button>
@@ -150,7 +154,7 @@ export default async function ProductPage({ params }: Props) {
         fallback={
           <section className="mt-14">
             <h2 className="mb-5 text-title">Reviews</h2>
-            <p className="text-ink-muted">Loading reviews...</p>
+            <div aria-busy="true" className="space-y-3"><div className="h-4 w-2/3 animate-pulse rounded bg-hairline-soft" /><div className="h-4 w-1/2 animate-pulse rounded bg-hairline-soft" /><div className="h-4 w-3/5 animate-pulse rounded bg-hairline-soft" /></div>
           </section>
         }
       >
@@ -189,7 +193,7 @@ export default async function ProductPage({ params }: Props) {
               className="mt-1 w-full rounded-field border border-edge px-3 py-2"
             />
           </label>
-          <button className="rounded-pill bg-accent px-6 py-2 text-white">
+          <button className="inline-flex h-11 items-center rounded-pill bg-accent px-6 font-medium text-white transition-colors hover:bg-accent-hover active:bg-accent-press">
             Post review
           </button>
         </form></details>

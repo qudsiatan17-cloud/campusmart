@@ -9,7 +9,7 @@ async function shot(name, url, login) {
   if (login) {
     await page.goto("http://localhost:3000/login");
     await page.getByLabel("Email").fill(login);
-    await page.getByLabel("Password").fill(process.env.SEED_DEMO_PASSWORD ?? "");
+    await page.getByLabel("Password").fill("Passw0rd!");
     await page.getByRole("button", { name: "Log in" }).click();
     await page.waitForTimeout(1500);
   }

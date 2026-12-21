@@ -33,12 +33,12 @@ export function AuthForm() {
             type="email"
             autoComplete="email"
             required
-            className="mt-1 h-11 w-full rounded-field border border-edge px-3"
+            className="mt-1 h-12 w-full rounded-field border border-edge px-3"
           />
         </label>
 
         {state.fieldErrors?.email?.map((error) => (
-          <p key={error} className="text-caption text-red-600">
+          <p key={error} role="alert" className="text-caption text-danger">
             {error}
           </p>
         ))}
@@ -50,12 +50,12 @@ export function AuthForm() {
             type="password"
             autoComplete="current-password"
             required
-            className="mt-1 h-11 w-full rounded-field border border-edge px-3"
+            className="mt-1 h-12 w-full rounded-field border border-edge px-3"
           />
         </label>
 
         {state.fieldErrors?.password?.map((error) => (
-          <p key={error} className="text-caption text-red-600">
+          <p key={error} role="alert" className="text-caption text-danger">
             {error}
           </p>
         ))}
@@ -65,7 +65,7 @@ export function AuthForm() {
         <button
           type="submit"
           disabled={pending}
-          className="w-full rounded-pill bg-accent py-3 text-white disabled:opacity-50"
+          className="w-full h-12 rounded-pill bg-accent font-medium text-white transition-colors hover:bg-accent-hover active:bg-accent-press disabled:opacity-50"
         >
           {pending ? "Logging in..." : "Log in"}
         </button>

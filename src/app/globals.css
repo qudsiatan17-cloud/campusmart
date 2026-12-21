@@ -5,7 +5,7 @@
  *
  * Principles taken from Apple's web design:
  *  1. Quiet, neutral surfaces: white and #f5f5f7 sections, with black for "feature" sections.
- *  2. ONE accent colour (Apple blue #0b7a53) reserved for actions and links.
+ *  2. ONE accent colour (campus green #0b7a53) reserved for actions and links.
  *  3. Large, tightly tracked, semibold headlines over generous white space.
  *  4. Soft geometry: 18px tiles, 28px feature cards, pill-shaped buttons.
  *  5. Flat surfaces; elevation only on hover. Hairlines instead of heavy borders.
@@ -17,7 +17,7 @@
   --color-canvas: #faf9f7;
   --color-canvas-alt: #f1efeb; /* alternating section / tile background */
   --color-ink: #1d1d1f; /* primary text (Apple uses #1d1d1f, never pure black) */
-  --color-ink-muted: #6e6e73; /* secondary text — 5.1:1 on white (AA) */
+  --color-ink-muted: #5f5f66; /* secondary text — 5.3:1 on canvas-alt (AA) */
   --color-hairline: #d2d2d7; /* decorative dividers */
   --color-hairline-soft: #e8e8ed; /* very light dividers, skeletons, neutral fills */
   --color-edge: #86868b; /* form-field borders — 3.5:1 on white (WCAG non-text 3:1) */
