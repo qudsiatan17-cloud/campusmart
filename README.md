@@ -126,16 +126,18 @@ with 400/401/404/409/503 status codes as appropriate.
 
 ## Deployment
 
-Deployed on Netlify from this GitHub repository with a Neon PostgreSQL
-database. Set the environment variables above in Netlify (production
-values; `NEXT_PUBLIC_SITE_URL` = the deployed URL), run
+Live on Vercel: https://campusmart-theta-one.vercel.app
+
+Deployed on Vercel from this GitHub repository with a Neon PostgreSQL
+database. Set the environment variables above in Vercel (production
+values; `NEXT_PUBLIC_SITE_URL` = https://campusmart-theta-one.vercel.app), run
 `npm run db:migrate` and `npm run db:seed` once against the production
 database, then verify `/api/health`, ISR and `POST /api/revalidate` on
 the public URL.
 
 Note: uploaded images are stored on the local uploads volume, which suits a
 Docker/VPS host; on serverless hosting move uploads to object storage
-(e.g. Netlify Blobs or S3) - validation code stays the same.
+(e.g. Vercel Blob or S3) - validation code stays the same.
 
 ## AI declaration
 
